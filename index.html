@@ -9,22 +9,22 @@
     <meta name="apple-mobile-web-app-title" content="Paper Zoo" />
     <meta name="application-name" content="Paper Zoo" />
     <meta name="theme-color" content="#8a531f" />
-    <meta name="description" content="A paper boat in a big puddle in the school playground. Tap it and it glides away through the rain, leaving ripples behind it. There’s no goal, no score and no timer." />
+    <meta name="description" content="Press down on an origami animal, let go, and it hops to the next stack of books in the school library. Judging the spring is the skill. How many can you land on in a row?" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Paper Zoo" />
     <meta property="og:title" content="Paper Zoo — Read between the leaps." />
-    <meta property="og:description" content="A paper boat in a big puddle in the school playground. Tap it and it glides away through the rain, leaving ripples behind it. There’s no goal, no score and no timer." />
+    <meta property="og:description" content="Press down on an origami animal, let go, and it hops to the next stack of books in the school library. Judging the spring is the skill. How many can you land on in a row?" />
     <meta property="og:url" content="__SITE_URL__" />
     <meta property="og:image" content="__SITE_URL__assets/img/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Paper Zoo. A paper boat gliding across a puddle in a rainy school playground, with ripples spreading behind it." />
+    <meta property="og:image:alt" content="Paper Zoo. A green paper frog in the middle of a hop between two stacks of library books." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Paper Zoo — Read between the leaps." />
-    <meta name="twitter:description" content="A paper boat in a big puddle in the school playground. Tap it and it glides away through the rain, leaving ripples behind it. There’s no goal, no score and no timer." />
+    <meta name="twitter:description" content="Press down on an origami animal, let go, and it hops to the next stack of books in the school library. Judging the spring is the skill. How many can you land on in a row?" />
     <meta name="twitter:image" content="__SITE_URL__assets/img/og-image.jpg" />
-    <meta name="twitter:image:alt" content="Paper Zoo. A paper boat gliding across a puddle in a rainy school playground, with ripples spreading behind it." />
+    <meta name="twitter:image:alt" content="Paper Zoo. A green paper frog in the middle of a hop between two stacks of library books." />
     <link rel="canonical" href="__SITE_URL__" />
     <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%assets/ui/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%assets/ui/apple-touch-icon.png" />
@@ -94,35 +94,37 @@
   </head>
   <body>
     <div id="app" data-state="making">
-      <div id="view"><canvas role="img" aria-label="A paper boat in a big puddle in a rainy school playground"></canvas></div>
+      <div id="view"><canvas role="img" aria-label="A paper animal on a stack of books, on a long table in a school library"></canvas></div>
+      <div class="blink" aria-hidden="true"></div>
 
       <main class="make">
         <header>
-          <h1><img src="%BASE_URL%assets/ui/logo.svg" alt="Paper Zoo" width="760" height="330" /></h1>
+          <h1><img src="%BASE_URL%assets/ui/logo.svg" alt="Paper Zoo" width="824" height="392" /></h1>
           <p>Read between the leaps.</p>
         </header>
         <form class="panel" id="choose">
           <fieldset class="papers"><legend>Paper</legend><div></div></fieldset>
-          <fieldset class="designs"><legend>Boat</legend><div></div></fieldset>
+          <fieldset class="designs"><legend>Animal</legend><div></div></fieldset>
           <p id="about"></p>
-          <div class="go"><button type="submit" class="main">Fold it</button><button type="button" id="back" hidden>Back to the puddle</button></div>
+          <button type="submit" class="main">Fold it</button>
         </form>
       </main>
 
+      <output id="score" aria-label="Row"><b>0</b><span>in a row</span><small></small></output>
       <div class="foot"><p id="hint" role="status" class="off"></p></div>
 
       <section class="paused" aria-label="Paused">
         <div class="panel">
-          <h2>Treading water.</h2>
+          <h2>Keeping your place.</h2>
           <dl>
-            <div><dt>Push the boat</dt><dd><span class="mouse">Click it, or press <span><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd></span></span><span class="touch">Tap it, and it goes away from your finger</span></dd></div>
-            <div><dt>Straight on</dt><dd><span class="mouse">Click its middle, or press <kbd>Space</kbd></span><span class="touch">Tap its middle</span></dd></div>
-            <div><dt>Switch boats</dt><dd><span class="mouse">Click another one, or press <kbd>E</kbd></span><span class="touch">Tap another one, or the two arrows</span></dd></div>
-            <div><dt>Make a ripple</dt><dd><span class="mouse">Click the water</span><span class="touch">Tap the water</span></dd></div>
-            <div class="mouse"><dt>Other keys</dt><dd><span><kbd>N</kbd> new boat,</span> <span><kbd>C</kbd> screenshot,</span> <span><kbd>M</kbd> mute</span></dd></div>
+            <div><dt>Hop</dt><dd><span class="mouse">Hold the mouse button or <kbd>Space</kbd>, then let go</span><span class="touch">Press and hold anywhere, then let go</span></dd></div>
+            <div><dt>Further</dt><dd>Press for longer. It sinks as far as it will go</dd></div>
+            <div><dt>Not yet</dt><dd><span class="mouse">Drag away before you let go, or press <kbd>Esc</kbd></span><span class="touch">Slide your finger away before you let go</span></dd></div>
+            <div><dt>Score</dt><dd>Stacks in a row. They shrink and spread out</dd></div>
+            <div class="mouse"><dt>Other keys</dt><dd><span><kbd>N</kbd> new animal,</span> <span><kbd>C</kbd> screenshot,</span> <span><kbd>M</kbd> mute</span></dd></div>
           </dl>
           <button type="button" id="resume" class="main">Carry on</button>
-          <button type="button" id="out">Clear the puddle</button>
+          <button type="button" id="remake">Fold another animal</button>
         </div>
       </section>
 
@@ -132,8 +134,7 @@
         </button>
       </nav>
       <nav class="buttons game" aria-label="Game">
-        <button id="add" type="button" aria-label="Fold another boat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
-        <button id="next" type="button" aria-label="Switch to the next boat" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-3.8-3.8M19 15H5l3.8 3.8"/></svg></button>
+        <button id="again" type="button" aria-label="Fold another animal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5L18 7v13.5H6zM14.5 3.5V7H18M12 10.5v6M9 13.5h6"/></svg></button>
         <button id="pause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
         <button id="photo" type="button" aria-label="Take a screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v10.5H4z"/><circle cx="12" cy="13" r="3.2"/></svg></button>
       </nav>
@@ -141,7 +142,7 @@
     </div>
     <div id="splash" role="progressbar" aria-label="Loading Paper Zoo">__SPLASH__</div>
     <script>
-      // The dots behind the boat light up as the game loads.
+      // The crane's hops light up as the game loads.
       {
         const splash = document.getElementById('splash'), trail = splash.querySelector('.trail'), lit = trail.cloneNode(), dots = Math.floor(trail.getTotalLength() / 25) + 1
         lit.setAttribute('opacity', 1); trail.after(lit)

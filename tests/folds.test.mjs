@@ -14,9 +14,9 @@ describe('the paper', () => {
     assert.ok(all.every(([, y, z]) => y >= 0 && z >= 0) && all.some(([, y]) => y === 0))
     // The narrowest book is 7 cm wide, and it stands on that.
     const feet = all.filter(([, y]) => y === 0).map(([x, , z]) => [x * size, z * size])
-    if (id !== 'kangaroo') assert.ok(feet.every(([x, z]) => Math.abs(x) <= 35 && z <= 48), `${feet}`) // Its tail hangs off the back.
+    if (id !== 'kangaroo') assert.ok(feet.every(([x, z]) => Math.abs(x) <= 35 && z <= 50), `${feet}`) // Its tail hangs off the back.
     const long = (Math.max(...all.map(c => c[0])) - Math.min(...all.map(c => c[0]))) * size
-    assert.ok(long > 60 && long < 125, `${long} mm long`)
+    assert.ok(long > 60 && long < 137, `${long} mm long`)
     for (const key of [...Object.keys(crouch), ...Object.keys(air), ...(eye?.on ?? [])]) { const [row, column] = key.split(',').map(Number); assert.ok(corners[row]?.[column], key) }
   })
 })

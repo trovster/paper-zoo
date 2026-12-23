@@ -144,7 +144,7 @@ export function portraits(renderer: WebGLRenderer, paper: PaperId, width = 132, 
     view.pose({ fold: 1, crouch: 0, air: 0 })
     view.root.rotation.y = -0.5
     scene.add(view.root)
-    const middle = high / 2000, back = Math.max(high * 1.5, wide * 0.92) / 1000 / (2 * Math.tan(Math.PI / 18)) + 0.02, x = (Math.max(...xs) + Math.min(...xs)) / 2000 * 0.88
+    const middle = high / 2000, back = Math.max(high * 1.28, wide * 0.8) / 1000 / (2 * Math.tan(Math.PI / 18)) + 0.02, x = (Math.max(...xs) + Math.min(...xs)) / 2000 * 0.88
     camera.position.set(x, middle + back * 0.3, back * 0.95); camera.lookAt(x, middle, 0)
     renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h)
     renderer.render(scene, camera)

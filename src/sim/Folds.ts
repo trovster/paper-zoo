@@ -29,7 +29,7 @@ export const COLUMNS = [0, 26, 62, 105] as const
 
 export const FOLDS: Record<AnimalId, Fold> = {
   frog: {
-    size: 1.06,
+    size: 1.18,
     rows: [0, 34, 62, 92, 128, 162, 200, 246, 297],
     corners: [
       [[45, 29, 0], [44, 28, 9], [41, 25, 15], [39, 20, 0]],
@@ -47,7 +47,7 @@ export const FOLDS: Record<AnimalId, Fold> = {
     eye: { on: ['2,1', '1,1', '2,2'], at: [0.26, 0.3], size: 3.2 },
   },
   rabbit: {
-    size: 0.88,
+    size: 0.98,
     rows: [0, 44, 66, 88, 122, 164, 206, 250, 297],
     corners: [
       [[45, 38, 0], [44, 37, 3], [43, 35, 4], [42, 33, 0]],
@@ -65,7 +65,7 @@ export const FOLDS: Record<AnimalId, Fold> = {
     eye: { on: ['0,1', '1,1', '1,2'], at: [0.5, 0.26], size: 2.4 },
   },
   crane: {
-    size: 0.88,
+    size: 0.98,
     rows: [0, 34, 66, 104, 148, 192, 230, 262, 297],
     corners: [
       [[68, 52, 0], [68, 52, 0], [68, 52, 0], [68, 52, 0]],
@@ -82,7 +82,7 @@ export const FOLDS: Record<AnimalId, Fold> = {
     air: { '4,3': [4, -34, 20] },
   },
   fox: {
-    size: 0.76,
+    size: 0.86,
     rows: [0, 40, 60, 80, 112, 148, 184, 212, 252, 297],
     corners: [
       [[62, 29, 0], [61, 28, 2], [60, 27, 3], [59, 25, 0]],
@@ -101,7 +101,7 @@ export const FOLDS: Record<AnimalId, Fold> = {
     eye: { on: ['0,1', '1,1', '1,2'], at: [0.56, 0.3], size: 2.2 },
   },
   kangaroo: {
-    size: 0.82,
+    size: 0.92,
     rows: [0, 36, 52, 70, 100, 134, 168, 198, 244, 297],
     corners: [
       [[44, 78, 0], [43, 77, 2.5], [42, 75, 3.5], [41, 72, 0]],
@@ -120,7 +120,7 @@ export const FOLDS: Record<AnimalId, Fold> = {
     eye: { on: ['0,1', '1,1', '1,2'], at: [0.56, 0.28], size: 2.3 },
   },
   cat: {
-    size: 0.94,
+    size: 1.04,
     rows: [0, 30, 50, 70, 104, 140, 178, 212, 252, 297],
     corners: [
       [[39, 52, 0], [38, 51, 3], [37, 49, 4], [36, 47, 0]],

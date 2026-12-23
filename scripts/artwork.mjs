@@ -1,4 +1,4 @@
-// Remakes the icons and the social card: npm run artwork. See docs/artwork.md.
+// Remakes the icons, brand/splash.webp and the social card: npm run artwork. See docs/artwork.md.
 // It starts its own dev server, and needs Playwright's headless Chromium, or Chrome (or set CHROME_BIN).
 import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -16,7 +16,7 @@ const read = file => readFileSync(join(ROOT, file), 'utf8')
 const dataUrl = (type, text) => `data:${type};base64,${Buffer.from(text).toString('base64')}`
 
 // No reloading: the page must hold still even if someone is editing the game.
-const server = await createServer({ root: ROOT, cacheDir: join(work, 'vite'), logLevel: 'error', server: { host: '127.0.0.1', port: 5390, hmr: false, watch: null } })
+const server = await createServer({ root: ROOT, cacheDir: join(work, 'vite'), logLevel: 'error', server: { host: '127.0.0.1', port: 5391, hmr: false, watch: null } })
 let chrome
 try {
   await server.listen()
@@ -56,18 +56,47 @@ try {
   await send('Page.enable')
 
   // 1. Icons, square and full-bleed: iOS and Android cut their own corners.
-  const icon = dataUrl('image/svg+xml', read('brand/icon.svg'))
+  const icon = dataUrl('image/svg+xml', read('brand/icon.svg')), logo = dataUrl('image/svg+xml', read('public/assets/ui/logo.svg'))
   for (const [name, size] of [['favicon-32', 32], ['apple-touch-icon', 180], ['icon-192', 192], ['icon-512', 512]]) {
     await open(dataUrl('text/html', `<body style="margin:0"><img src="${icon}" style="display:block;width:100vw">`), size, size)
     save(`public/assets/ui/${name}.png`, await shot())
   }
 
-  // 2. The social card: brand/card.js draws the scene, and brand/card.html puts the logo and tagline over it.
-  await open(`${URL_}brand/card.html`, 1200, 630)
-  for (let t = 0; !(await run('window.ready')); t++) {
-    if (t > 300) throw new Error('The card did not load')
+  // 2. The loading screen's logo as pixels, for the launch images: as wide as an iPhone needs it (420 px at 3x).
+  save('brand/splash.webp', (await run(`(async () => {
+    const image = new Image(); image.src = '${dataUrl('image/svg+xml', read('brand/splash.svg'))}'; await image.decode()
+    const canvas = Object.assign(document.createElement('canvas'), { width: 1260, height: 734 })
+    canvas.getContext('2d').drawImage(image, 0, 0, 1260, 734)
+    return canvas.toDataURL('image/webp', 0.92)
+  })()`)).split(',')[1])
+
+  // 3. The social card: a kangaroo that has just landed. Time only passes when the script says so, and the books are the same every time.
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: 'window.requestAnimationFrame = () => 0; let s = 11; Math.random = () => (s = s * 16807 % 2147483647) / 2147483647' })
+  await open(`${URL_}?stack=4&animal=kangaroo&paper=red`, 1200, 630)
+  for (let t = 0; !(await run('!!window.game')); t++) {
+    if (t > 300) throw new Error('The game did not load')
     await sleep(100)
   }
+  await run(`(async () => {
+    document.querySelectorAll('#app > :not(#view), #splash').forEach(e => e.style.display = 'none')
+    game.ratio = 2; game.resize() // Twice the pixels, for smooth edges.
+    const V = game.camera.position.constructor, frames = n => { for (let i = 0; i < n; i++) game.frame(game.last + 1000 / 60) }
+    const { play } = game, hop = () => { const { animal: a, aim } = play; play.press(); frames(30); play.held = (aim.far / (1 + a.slide) - a.near) / (a.far - a.near) * a.full; play.release() }
+    frames(90); hop(); frames(150); hop(); frames(26)
+    const { x, y, z } = play.at
+    game.beside = () => ({ eye: new V(x - 0.16, y + 0.1, z + 0.5), at: new V(x, y - 0.03, z), fov: 40, dx: 250, dy: -10 })
+    game.draw(0)
+    // Dark enough on the left to read the lettering.
+    const shade = document.createElement('div')
+    shade.style.cssText = 'position:absolute;inset:0;background:linear-gradient(90deg, rgb(48 24 8 / 0.9) 30%, rgb(48 24 8 / 0) 66%)'
+    const image = new Image(); image.src = '${logo}'
+    image.style.cssText = 'position:absolute;left:54px;top:138px;width:560px;filter:drop-shadow(0 2px 14px rgb(40 22 6 / 0.9))'
+    const line = Object.assign(document.createElement('p'), { textContent: 'Read between the leaps.' })
+    line.style.cssText = 'position:absolute;left:54px;top:414px;width:560px;text-align:center;font-size:44px;font-weight:600;text-shadow:0 2px 14px rgb(40 22 6 / 0.95)'
+    game.root.append(shade, image, line)
+    await image.decode()
+  })()`)
+  await sleep(300)
   save('public/assets/img/og-image.jpg', await shot({ format: 'jpeg', quality: 88 }))
   ws.close()
 } finally {

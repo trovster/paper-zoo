@@ -37,12 +37,12 @@ function graph(pen: Pen) {
 }
 
 const STORIES = [
-  'Witnesses by the hopscotch described a small, dignified launch on Tuesday, followed by a slow left turn and then, after some thought, another one.',
-  'It was a good breeze and we had no plans, said a spokesperson for the boat, which began the day as a spelling test. It got seven out of ten.',
-  'Experts advise a gentle finger and somewhere to be later on. Tap one side, they explain, and it goes to the other. Nobody has found out why this is so pleasing.',
-  'The puddle by the kitchen door is now thought to be the largest since records began, which was in March. It has been given a name, but the name is not suitable.',
-  'A tennis ball seen near the drainpipe has still not been claimed. It is said to be enjoying the weather.',
-  'Outlook: wet, then wet, with ripples spreading from the middle. Indoor play on Thursday. Bring a coat.',
+  'Witnesses near the atlases described a long, low leap on Tuesday, a short silence and then a very small round of applause. The librarian asked who had clapped.',
+  'It was only meant to be a bookmark, said a spokesperson for the frog, which began the day as a permission slip. It has now been to every shelf except cookery.',
+  'Experts advise a slow press and an honest look at the gap. Hold on a little longer than you think, they say, and then a little less than that.',
+  'The top book in each stack has asked to be returned on time. The ones underneath say that they are quite happy where they are, and that it is warm.',
+  'A kangaroo seen by the picture books has been told that its pouch counts as a bag, and that it will have to leave it at the desk.',
+  'Outlook: quiet, then quieter, with a chance of paper by the window. Please do not feed the fox. It is a library, and the fox is made of paper.',
 ]
 function news(pen: Pen, page: number) {
   const serif = 'Georgia, "Times New Roman", serif', ink = '#3d3a36', random = mulberry32(page + 4)
@@ -64,18 +64,19 @@ function news(pen: Pen, page: number) {
   }
   pen.fillStyle = ink; pen.textAlign = 'center'
   const [title, headline, second] = page
-    ? ['Shipping', 'Paper boat still afloat', 'Captain “not needed,” says boat']
-    : ['The Daily Drip', 'Puddle gets bigger', '“We could sail on it,” says pupil']
+    ? ['Books', 'Atlas returned at last', '“Only nine years late,” says kangaroo']
+    : ['The Daily Leap', 'Frog skips two chapters', '“It was a page-turner,” says rabbit']
   text(title, WIDE / 2, 22, page ? 15 : 19, 'bold')
   line(pen, 10, 27, WIDE - 10, 27, ink, 0.6); line(pen, 10, 33, WIDE - 10, 33, ink, 0.3)
-  text('Wet play edition  ·  Free to anyone who can float it', WIDE / 2, 31.3, 2.8, 'italic')
+  text('Quiet edition  ·  Free to anyone who can reach it', WIDE / 2, 31.3, 2.8, 'italic')
   text(headline, WIDE / 2, 50, 15, 'bold')
   text(second, WIDE / 2, 59, 6, 'italic')
-  // A picture made of dots: a paper boat and its ripples.
+  // A picture made of dots: a frog in the middle of a hop, between two stacks of books.
   const left = page ? 78 : 10, right = left + 122, top = 66, bottom = 146
   for (let y = top; y < bottom; y += 1.5) for (let x = left + (Math.round(y / 1.5) % 2) * 0.75; x < right; x += 1.5) {
-    const u = x - left - 61, v = y - top - 44, a = Math.abs(u), hull = v > -8 + (24 - a) * 0.28 && v < 12 && a < 34 - v * 0.9, sail = v > -32 && v < 2 && a < (v + 32) * 0.55, far = Math.hypot(u, (v - 14) * 3)
-    const tone = hull ? 0.95 : sail ? (u < 0 ? 0.7 : 0.4) : v < 6 ? 0.1 + (v + 44) * 0.002 : far > 36 && far % 13 < 4 ? 0.06 : 0.42
+    const u = x - left - 61, v = y - top - 30, books = v > 14 && v < 42 && (Math.abs(u + 40 + Math.sin(Math.floor(v / 7) * 2.1) * 2) < 14 || (v > 21 && Math.abs(u - 42 + Math.sin(Math.floor(v / 7) * 1.7) * 2) < 13))
+    const p = u * 0.96 + v * 0.28, q = v * 0.96 - u * 0.28, body = Math.abs(q) < 7 - Math.abs(p - 3) * 0.32 && p > -18, eye = Math.hypot(p - 9, q + 7) < 3.4, leg = (Math.abs(q - 1 - (p + 14) * -0.32) < 2.6 && p > -34 && p < -12) || (Math.abs(q - 4 - (p - 8) * 0.7) < 2 && p > 7 && p < 20)
+    const tone = eye ? 1 : body ? 0.86 : leg ? 0.78 : books ? (v % 7 < 1.6 ? 0.12 : 0.62) : v > 42 ? 0.4 : Math.abs(v - 17 + 46 * (1 - ((u + 2) / 42) ** 2)) < 1 && u < -14 && u > -40 ? 0.7 : 0.13 + (v + 30) * 0.0012
     pen.beginPath(); pen.arc(x, y, 0.82 * Math.sqrt(Math.min(1, tone)), 0, 7); pen.fill()
   }
   const beside = page ? 10 : 138
@@ -83,7 +84,7 @@ function news(pen: Pen, page: number) {
   for (let i = 0; i < 3; i++) column(10 + i * 65, 156, 218, 60)
   line(pen, 10, 222, WIDE - 10, 222, ink, 0.4)
   pen.textAlign = 'left'
-  text(page ? 'Tides: about an inch' : 'Weather: more of the same', 10, 231, 7.5, 'bold')
+  text(page ? 'Lost: one bookmark, answers to Frog' : 'Weather: please ask at the desk', 10, 231, 7.5, 'bold')
   for (let i = 0; i < 3; i++) column(10 + i * 65, 238, 290, 60)
 }
 

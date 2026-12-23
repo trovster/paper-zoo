@@ -1,7 +1,7 @@
 import './style.css'
 import { Game } from './game/Game.ts'
 import { PAPER_IDS } from './game/Papers.ts'
-import { BOAT_IDS } from './sim/Boats.ts'
+import { ANIMAL_IDS } from './sim/Animals.ts'
 
 declare global {
   interface Window {
@@ -25,18 +25,20 @@ if ((navigator as Navigator & { standalone?: boolean }).standalone) {
   addEventListener('load', fit)
 }
 
-// ?boat=canoe and ?paper=graph choose for you, ?at=puddle skips the folding, ?touch shows the touch controls and ?stats the numbers.
+// ?animal=crane and ?paper=graph choose for you, ?stack=20 skips the folding and starts that far along, ?touch shows the hints for touch and
+// ?stats the numbers.
 const params = new URLSearchParams(location.search), app = document.getElementById('app')!
 const pick = <T extends string>(key: string, from: readonly T[]) => from.find(id => id === params.get(key))
+const stack = params.has('stack') ? Math.min(500, Math.max(0, Math.floor(Number(params.get('stack')) || 0))) : undefined
 try {
-  // The newspaper is drawn with this font, or one like it.
+  // The newspaper and the signs are drawn with this font, or one like it.
   await Promise.race([document.fonts.load('600 16px Outfit'), new Promise(done => setTimeout(done, 1500))])
-  const game = new Game(app, { boat: pick('boat', BOAT_IDS), paper: pick('paper', PAPER_IDS), at: pick('at', ['puddle'] as const), stats: params.has('stats') })
+  const game = new Game(app, { animal: pick('animal', ANIMAL_IDS), paper: pick('paper', PAPER_IDS), stack, stats: params.has('stats') })
   if (import.meta.env.DEV) Object.assign(window, { game })
   if (import.meta.hot) import.meta.hot.dispose(() => game.dispose())
 } catch (error) {
   app.dataset.state = 'failed'
-  window.failed('Drift needs WebGL. Turn on graphics acceleration and reload to play.')
+  window.failed('Paper Zoo needs WebGL. Turn on graphics acceleration and reload to play.')
   console.error(error)
 }
 
