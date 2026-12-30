@@ -6,7 +6,7 @@
 
 [![Play Paper Zoo](play-the-game.svg)](https://paper-zoo.games.trovster.com)
 <br>
-[Find out more](https://games.trovster.com/paper-zoo/)
+[Find out more](https://games.trovster.com/paper-craft/paper-zoo/)
 
 An origami animal game, built with three.js. Choose a paper and an animal, watch the sheet fold itself, then press down and let go to hop from one stack of library books to the next. The longer you press, the further it goes. Judging the spring is the skill.
 
